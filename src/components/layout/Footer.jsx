@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin, Globe, MessageCircle } from 'lucide-react';
+import { Phone, Mail, MapPin, Globe, MessageCircle, Instagram, Facebook } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { businessInfo } from '../../data/businessInfo';
 import { trackPhoneClick, trackWhatsAppClick } from '../../utils/analytics';
@@ -19,7 +19,7 @@ export function Footer() {
               </div>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Best coaching classes in Virar & Nallasopara for JEE, NEET, MHT-CET, 11th-12th Science, and School sections.
+              Academic coaching in Virar East for Classes 8–10, 11th–12th Science, and competitive entrance preparation.
             </p>
             <div className="flex space-x-4">
               <a
@@ -38,6 +38,12 @@ export function Footer() {
                 className="h-10 w-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#25D366] hover:text-white transition-colors"
               >
                 <MessageCircle className="w-5 h-5" aria-hidden="true" />
+              </a>
+              <a href="https://www.instagram.com/wavefrontacademy_03/" aria-label="Wavefront Academy on Instagram" target="_blank" rel="noopener noreferrer" className="h-10 w-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent-500 hover:text-white transition-colors">
+                <Instagram className="w-5 h-5" aria-hidden="true" />
+              </a>
+              <a href="https://www.facebook.com/profile.php?id=61579132697742" aria-label="Wavefront Academy on Facebook" target="_blank" rel="noopener noreferrer" className="h-10 w-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent-500 hover:text-white transition-colors">
+                <Facebook className="w-5 h-5" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -69,7 +75,10 @@ export function Footer() {
                 { name: 'NEET Medical', path: '/programs/neet' },
                 { name: 'MHT-CET', path: '/programs/mht-cet' },
                 { name: '11th & 12th Science', path: '/programs/science' },
-                { name: 'School Foundation (8-10)', path: '/programs/foundation' }
+                { name: 'School Foundation (8-10)', path: '/programs/foundation' },
+                { name: 'NDA', path: '/programs/nda' },
+                { name: 'IMU-CET', path: '/programs/imu-cet' },
+                { name: 'Nursing Entrance', path: '/programs/nursing' }
               ].map((program) => (
                 <li key={program.name}>
                   <Link to={program.path} className="text-navy-300 hover:text-white transition-colors text-sm">
