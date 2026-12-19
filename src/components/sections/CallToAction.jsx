@@ -12,7 +12,7 @@ export function CallToAction({ defaultProgram = 'JEE' }) {
     studentClass: '11th',
     program: defaultProgram,
     locality: '',
-    parentConsent: true,
+    parentConsent: false,
     website_hp: '' // Honeypot field for spam prevention
   });
   // idle | submitting | success | error | whatsapp_ready
@@ -27,9 +27,10 @@ export function CallToAction({ defaultProgram = 'JEE' }) {
       trackFormStart('admission_enquiry');
     }
     const { name, value, type, checked } = e.target;
+    const nextValue = name === 'phone' ? value.replace(/\\D/g, '').slice(0, 10) : value;
     setFormData(prev => ({
       ...prev,
-      [name]: type === 'checkbox' ? checked : value
+      [name]: type === 'checkbox' ? checked : nextValue
     }));
   };
 
@@ -59,7 +60,7 @@ export function CallToAction({ defaultProgram = 'JEE' }) {
 
     // 2. Client-side phone validation (Indian 10-digit mobile number)
     const phoneDigits = formData.phone.replace(/\D/g, '');
-    if (phoneDigits.length < 10) {
+    if (phoneDigits.length !== 10) {
       alert('Please enter a valid 10-digit mobile number.');
       return;
     }
@@ -141,7 +142,7 @@ export function CallToAction({ defaultProgram = 'JEE' }) {
               <div className="flex flex-wrap gap-4 text-sm text-navy-200">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-accent-400" />
-                  <span>Verified Faculty & Proven Toppers</span>
+                  <span>Focused Academic Guidance</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-accent-400" />
@@ -182,7 +183,7 @@ export function CallToAction({ defaultProgram = 'JEE' }) {
                 </div>
                 <h3 className="text-2xl font-bold text-navy-950 mb-2">Enquiry Sent to Mentors!</h3>
                 <p className="text-charcoal text-sm md:text-base max-w-md mx-auto mb-6">
-                  Thank you, <strong>{submittedData?.name || 'Student'}</strong>. Your enquiry details have been delivered directly to <strong>{businessInfo.email}</strong>. Our counselors will call you at <strong>{submittedData?.phone}</strong> shortly.
+                  Thank you, <strong>{submittedData?.name || 'Student'}</strong>. Your enquiry has been received by Wavefront Academy. Our team will contact you at <strong>{submittedData?.phone}</strong> shortly.
                 </p>
 
                 <div className="bg-warmwhite p-4 rounded-xl border border-navy-50 mb-6 text-left text-xs text-charcoal">
@@ -338,7 +339,11 @@ export function CallToAction({ defaultProgram = 'JEE' }) {
                 <div>
                   <label htmlFor="phone" className="block text-xs font-semibold text-navy-900 mb-1">Mobile / WhatsApp Number *</label>
                   <input 
-                    type="tel" 
+                    type="tel"
+                    inputMode="numeric"
+                    autoComplete="tel-national"
+                    maxLength={10}
+                    pattern="[0-9]{10}"
                     id="phone" 
                     name="phone" 
                     required 
@@ -409,10 +414,11 @@ export function CallToAction({ defaultProgram = 'JEE' }) {
                     name="parentConsent" 
                     checked={formData.parentConsent}
                     onChange={handleChange}
+                    required
                     className="mt-1 h-3.5 w-3.5 rounded border-gray-300 text-accent-600 focus:ring-accent-500" 
                   />
                   <label htmlFor="parentConsent" className="text-[11px] text-gray-500 leading-tight">
-                    I agree to be contacted by Wavefront Academy regarding batch details and course counseling. Minors have parental or guardian consent.
+                    I agree to be contacted by Wavefront Academy about my enquiry. If the student is under 18, I confirm that a parent or guardian has agreed.
                   </label>
                 </div>
 
