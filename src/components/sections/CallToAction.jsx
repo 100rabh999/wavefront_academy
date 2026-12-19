@@ -122,7 +122,7 @@ export function CallToAction({ defaultProgram = 'JEE' }) {
           
           <div className="max-w-xl">
             <span className="inline-block py-1.5 px-3.5 rounded-full bg-accent-500/10 text-accent-400 font-bold tracking-[0.15em] uppercase text-xs mb-4 border border-accent-500/20">
-              Admissions Open 2026–27
+              Enquire About Current Batches
             </span>
             <h2 className="text-3xl md:text-5xl font-display font-bold text-white leading-tight mb-6">
               Connect Directly with Academic Mentors
@@ -382,7 +382,9 @@ export function CallToAction({ defaultProgram = 'JEE' }) {
                       <option value="MHT-CET">MHT-CET</option>
                       <option value="Science">11th/12th Board Science</option>
                       <option value="Foundation">School Foundation (8-10)</option>
-                      <option value="NDA">NDA / IMUCET</option>
+                      <option value="NDA">NDA</option>
+                      <option value="IMU-CET">IMU-CET</option>
+                      <option value="Nursing">Nursing Entrance</option>
                     </select>
                   </div>
                 </div>
