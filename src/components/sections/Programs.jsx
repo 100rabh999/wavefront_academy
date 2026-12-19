@@ -67,13 +67,9 @@ const ProgramCard = ({ course, index, highlight = false }) => (
           </Button>
         </Link>
       )}
-      {['nda', 'imucet', 'nursing'].includes(course.id) && (
-        <a href="#contact">
-          <Button variant={highlight ? 'primary' : 'outline'} className="w-full text-base py-3.5">
-            Enquire About This Program
-          </Button>
-        </a>
-      )}
+      {course.id === 'nda' && <Link to="/programs/nda"><Button variant="outline" className="w-full text-base py-3.5">View NDA Program</Button></Link>}
+      {course.id === 'imucet' && <Link to="/programs/imu-cet"><Button variant="outline" className="w-full text-base py-3.5">View IMU-CET Program</Button></Link>}
+      {course.id === 'nursing' && <Link to="/programs/nursing"><Button variant="outline" className="w-full text-base py-3.5">View Nursing Program</Button></Link>}
     </div>
   </motion.div>
 );
