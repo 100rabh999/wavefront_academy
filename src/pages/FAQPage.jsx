@@ -8,46 +8,11 @@ export function FAQPage() {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Which classes do you teach at Wavefront Academy?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "We teach students from 8th to 12th standard (Science), covering Maharashtra SSC, CBSE, and ICSE boards, along with dedicated competitive exam foundations."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you offer JEE, NEET, and MHT-CET coaching in Virar East?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, we provide specialized coaching for JEE Mains & Advanced, NEET-UG, MHT-CET, as well as NDA and IMUCET with small batch sizes and test series."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Where is Wavefront Academy located in Virar?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Wavefront Academy is located at Shop No. 11, Maitry Pooja Apartment, Near Manvelpada Talav, Virar East, Maharashtra 401303 (easily reachable from Virar Railway Station East)."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How can students and parents enquire or enroll?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "You can reach out directly via call or WhatsApp at +91 70581 07207, submit our website enquiry form, or visit the center directly during working hours (8:00 AM - 9:00 PM)."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the fee structure for coaching programs at Wavefront Academy?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Fees vary based on course level: foundational school coaching starts at affordable monthly rates, while comprehensive 2-year competitive programs (JEE, NEET, MHT-CET) have clear, transparent annual structures with available merit scholarships."
-        }
-      }
+      { "@type": "Question", "name": "Which school classes do you support?", "acceptedAnswer": { "@type": "Answer", "text": "Wavefront Academy lists school academic support for Classes 8, 9 and 10. Contact the academy to confirm current board-wise batch availability." } },
+      { "@type": "Question", "name": "Which entrance preparation programs are listed?", "acceptedAnswer": { "@type": "Answer", "text": "The program catalogue lists JEE Main and Advanced, NEET-UG, MHT-CET, NDA, IMU-CET and Nursing entrance preparation. Confirm current exam coverage and batch availability with the academy." } },
+      { "@type": "Question", "name": "Where is Wavefront Academy located?", "acceptedAnswer": { "@type": "Answer", "text": "Shop No. 11, Maitry Pooja Apartment, Near Manvelpada Talav, Virar East, Maharashtra 401303." } },
+      { "@type": "Question", "name": "How can I enquire?", "acceptedAnswer": { "@type": "Answer", "text": "Call or WhatsApp +91 70581 07207, submit the website enquiry form, or contact the academy to arrange a visit." } },
+      { "@type": "Question", "name": "How much are course fees?", "acceptedAnswer": { "@type": "Answer", "text": "Fees depend on the program and duration. Contact Wavefront Academy for the current fee schedule and payment details." } }
     ]
   };
 
