@@ -20,6 +20,7 @@ const NeetPage = lazy(() => import('./pages/programs/NeetPage').then(m => ({ def
 const MhtCetPage = lazy(() => import('./pages/programs/MhtCetPage').then(m => ({ default: m.MhtCetPage })))
 const SciencePage = lazy(() => import('./pages/programs/SciencePage').then(m => ({ default: m.SciencePage })))
 const FoundationPage = lazy(() => import('./pages/programs/FoundationPage').then(m => ({ default: m.FoundationPage })))
+const ProgramDetailPage = lazy(() => import('./pages/programs/ProgramDetailPage').then(m => ({ default: m.ProgramDetailPage })))
 
 function App() {
   return (
@@ -41,6 +42,9 @@ function App() {
               <Route path="/programs/mht-cet" element={<MhtCetPage />} />
               <Route path="/programs/science" element={<SciencePage />} />
               <Route path="/programs/foundation" element={<FoundationPage />} />
+              <Route path="/programs/nda" element={<ProgramDetailPage />} />
+              <Route path="/programs/imu-cet" element={<ProgramDetailPage />} />
+              <Route path="/programs/nursing" element={<ProgramDetailPage />} />
 
               {/* Legacy URL Aliases to protect historical bookmarks/backlinks */}
               <Route path="/courses" element={<ProgramsPage />} />
