@@ -8,7 +8,7 @@ export function ProgramsPage() {
     <div className="pt-24 md:pt-28">
       <PageSEO 
         title="Coaching Programs & Courses | Wavefront Academy"
-        description="Explore structured coaching for JEE, NEET, MHT-CET, 11th-12th Science, and 8th-10th school foundation batches at Wavefront Academy in Virar East."
+        description="Explore Classes 8–10, 11th–12th Science, JEE, NEET, MHT-CET, NDA, IMU-CET and Nursing entrance preparation at Wavefront Academy, Virar East."
         canonicalPath="/programs"
         breadcrumbs={[
           { name: 'Home', path: '/' },
@@ -23,7 +23,7 @@ export function ProgramsPage() {
           Coaching Programs & Academic Pathways
         </h1>
         <p className="text-base md:text-lg text-charcoal max-w-2xl mx-auto leading-relaxed">
-          Comprehensive preparation for competitive entrance exams (JEE, NEET, MHT-CET), 11th & 12th Science board courses, and secondary school foundation classes in Virar East.
+          Explore academic coaching for Classes 8–10 and 11th–12th Science, alongside JEE, NEET, MHT-CET, NDA, IMU-CET and Nursing entrance preparation. Ask us to confirm current batch availability and course coverage.
         </p>
       </div>
       <Programs />
