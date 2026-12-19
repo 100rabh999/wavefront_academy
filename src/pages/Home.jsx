@@ -11,7 +11,7 @@ export function Home() {
     <>
       <PageSEO 
         title="Science & Coaching Classes in Virar East | Wavefront Academy"
-        description="Premier coaching in Virar East near Manvelpada Talav for JEE, NEET, MHT-CET, 11th-12th Science & Classes 8-10. Small batches and expert mentorship."
+        description="Academic coaching in Virar East near Manvelpada Talav for Classes 8-10, 11th-12th Science, JEE, NEET, MHT-CET, NDA, IMU-CET and Nursing entrance preparation."
         canonicalPath="/"
       />
       <Hero />

@@ -67,10 +67,10 @@ const ProgramCard = ({ course, index, highlight = false }) => (
           </Button>
         </Link>
       )}
-      {course.id === 'nda' && (
+      {['nda', 'imucet', 'nursing'].includes(course.id) && (
         <a href="#contact">
           <Button variant={highlight ? 'primary' : 'outline'} className="w-full text-base py-3.5">
-            Enquire for NDA / IMUCET
+            Enquire About This Program
           </Button>
         </a>
       )}
@@ -81,11 +81,11 @@ const ProgramCard = ({ course, index, highlight = false }) => (
 export function Programs() {
   const foundation = courses.filter(c => c.id === '5-10');
   const school = courses.filter(c => c.id === '11-12-science');
-  const competitive = courses.filter(c => ['jee', 'neet', 'mht-cet', 'nda'].includes(c.id));
+  const competitive = courses.filter(c => ['jee', 'neet', 'mht-cet', 'nda', 'imucet', 'nursing'].includes(c.id));
   
   // Create an 'Other Competitive Programs' object for NDA/IMUCET/Nursing to group them cleaner if needed, but we'll just rename it in UI
-  const otherCompetitive = competitive.filter(c => c.id === 'nda');
-  const coreCompetitive = competitive.filter(c => c.id !== 'nda');
+  const otherCompetitive = competitive.filter(c => ['nda', 'imucet', 'nursing'].includes(c.id));
+  const coreCompetitive = competitive.filter(c => !['nda', 'imucet', 'nursing'].includes(c.id));
 
   return (
     <section className="relative pt-12 pb-20 md:pb-24 bg-warmwhite" id="programs">
@@ -116,7 +116,7 @@ export function Programs() {
             {otherCompetitive.map((course, index) => (
               <ProgramCard 
                 key={course.id} 
-                course={{...course, title: 'Other Competitive Programs'}} 
+                course={course} 
                 index={index + 3} 
                 highlight={false} 
               />
