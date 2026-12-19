@@ -16,6 +16,10 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname, location.hash]);
+
   const links = [
     { name: 'Home', href: '/' },
     { name: 'Programs', href: '/programs' },
@@ -50,16 +54,18 @@ export function Navbar() {
                 {link.name}
               </Link>
             ))}
-            <a href="#contact">
+            <Link to="/contact#contact">
               <Button variant="primary" className="px-6 py-2.5 shadow-md hover:shadow-lg transition-shadow">
                 Enquire Now
               </Button>
-            </a>
+            </Link>
           </div>
 
           <div className="md:hidden">
             <button
-              onClick={() => setIsOpen(!isOpen)}
+              type="button"
+              onClick={() => setIsOpen((open) => !open)}
+              aria-controls="mobile-navigation"
               className="text-navy-950 p-2"
               aria-label={isOpen ? "Close main navigation menu" : "Open main navigation menu"}
               aria-expanded={isOpen}
@@ -72,7 +78,7 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-white border-t border-gray-100 shadow-xl">
+        <div id="mobile-navigation" className="md:hidden absolute top-full left-0 w-full bg-white border-t border-gray-100 shadow-xl">
           <div className="px-4 pt-2 pb-6 space-y-2">
             {links.map((link) => (
               <Link
@@ -85,9 +91,9 @@ export function Navbar() {
               </Link>
             ))}
             <div className="pt-4 px-3">
-              <a href="#contact" onClick={() => setIsOpen(false)}>
+              <Link to="/contact#contact" onClick={() => setIsOpen(false)} className="block">
                 <Button variant="primary" className="w-full text-base py-3">Enquire Now</Button>
-              </a>
+              </Link>
             </div>
           </div>
         </div>
