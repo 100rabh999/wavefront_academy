@@ -415,6 +415,7 @@ export function CallToAction({ defaultProgram = 'JEE' }) {
                     checked={formData.parentConsent}
                     onChange={handleChange}
                     required
+                    required
                     className="mt-1 h-3.5 w-3.5 rounded border-gray-300 text-accent-600 focus:ring-accent-500" 
                   />
                   <label htmlFor="parentConsent" className="text-[11px] text-gray-500 leading-tight">
